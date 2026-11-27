@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Frases Motivadoras</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #06152e, #102d50);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 420px;
+    background: #102746;
+    border: 1px solid #294667;
+    border-radius: 25px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.icono {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 25px;
+    color: #f5c451;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: #c2d1e2;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.tarjeta {
+    background: #081a33;
+    border-radius: 18px;
+    padding: 30px 20px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #385777;
+    margin-bottom: 25px;
+}
+
+.comillas {
+    font-size: 45px;
+    color: #f5c451;
+    line-height: 1;
+}
+
+#frase {
+    font-size: 21px;
+    line-height: 1.6;
+    font-weight: bold;
+    color: white;
+    margin: 15px 0;
+}
+
+.autor {
+    color: #f5c451;
+    font-size: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.generar {
+    background: #f5c451;
+    color: #102746;
+}
+
+.generar:hover {
+    background: #ffda79;
+}
+
+.copiar {
+    background: #25496d;
+    color: white;
+}
+
+.whatsapp {
+    background: #20b95a;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.pie {
+    color: #9eb3ca;
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.contador {
+    color: #f5c451;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+@media (max-width: 380px) {
+    .contenedor {
+        padding: 23px 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    #frase {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="icono">🌟</div>
+
+    <h1>Frases Motivadoras</h1>
+
+    <p class="subtitulo">
+        Inspírate cada día y encuentra la motivación
+        para alcanzar tus sueños.
+    </p>
+
+    <div class="tarjeta">
+        <div class="comillas">“</div>
+
+        <p id="frase">
+            El éxito comienza con la decisión de intentarlo.
+        </p>
+
+        <span class="autor">✨ Nunca dejes de creer en ti</span>
+    </div>
+
+    <button class="generar" onclick="generarFrase()">
+        ✨ Nueva frase
+    </button>
+
+    <button class="copiar" onclick="copiarFrase()">
+        📋 Copiar frase
+    </button>
+
+    <button class="whatsapp" onclick="compartirWhatsApp()">
+        💬 Compartir por WhatsApp
+    </button>
+
+    <p class="contador" id="contador">
+        Frase 1 de 30
+    </p>
+
+    <p class="pie">
+        💛 Cree en ti, lucha por tus sueños y nunca te rindas.
+        <br><br>
+        © 2026 - Generador de Frases Motivadoras
+    </p>
+
+</div>
+
+<script>
+
+const frases = [
+"El éxito comienza con la decisión de intentarlo.",
+"Nunca es tarde para comenzar a construir tus sueños.",
+"Cada día es una nueva oportunidad para ser mejor.",
+"Confía en ti, eres capaz de lograr grandes cosas.",
+"Los grandes logros requieren paciencia y esfuerzo.",
+"No te rindas, lo mejor puede estar por venir.",
+"Tu actitud determina tu dirección.",
+"Los sueños no tienen fecha de caducidad.",
+"Cada pequeño paso te acerca a una gran meta.",
+"El fracaso es una oportunidad para aprender.",
+"Si puedes soñarlo, puedes trabajar para conseguirlo.",
+"Hoy es un buen día para comenzar de nuevo.",
+"La disciplina te llevará donde la motivación no alcanza.",
+"Tu única competencia eres tú mismo.",
+"Las dificultades fortalecen a las personas valientes.",
+"Nunca subestimes el poder de una mente positiva.",
+"El esfuerzo de hoy será el orgullo de mañana.",
+"Sonríe, agradece y sigue adelante.",
+"Todo gran camino comienza con un primer paso.",
+"Las oportunidades llegan a quienes se preparan.",
+"Convierte tus heridas en fuerza y tus miedos en valor.",
+"Tu futuro depende de lo que hagas hoy.",
+"Cada amanecer trae una nueva esperanza.",
+"No necesitas ser perfecto, solo necesitas avanzar.",
+"La perseverancia convierte los sueños en realidad.",
+"Rodéate de pensamientos que te impulsen a crecer.",
+"Los límites muchas veces están en tu mente.",
+"Trabaja en silencio y deja que tus resultados hablen.",
+"El secreto está en nunca dejar de intentarlo.",
+"Tu historia todavía tiene muchas páginas por escribir."
+];
+
+let ultimaFrase = 0;
+
+function generarFrase() {
+
+    let nueva;
+
+    do {
+        nueva = Math.floor(Math.random() * frases.length);
+    } while (nueva === ultimaFrase && frases.length > 1);
+
+    ultimaFrase = nueva;
+
+    document.getElementById("frase").textContent =
+        frases[nueva];
+
+    document.getElementById("contador").textContent =
+        "Frase " + (nueva + 1) + " de " + frases.length;
+}
+
+function copiarFrase() {
+
+    const frase = document.getElementById("frase").textContent;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText("✨ " + frase)
+        .then(() => alert("¡Frase copiada correctamente!"))
+        .catch(() => alert("No se pudo copiar la frase."));
+    } else {
+        const campo = document.createElement("textarea");
+        campo.value = "✨ " + frase;
+        document.body.appendChild(campo);
+        campo.select();
+
+        try {
+            document.execCommand("copy");
+            alert("¡Frase copiada correctamente!");
+        } catch (error) {
+            alert("No se pudo copiar la frase.");
+        }
+
+        document.body.removeChild(campo);
+    }
+}
+
+function compartirWhatsApp() {
+
+    const frase = document.getElementById("frase").textContent;
+
+    const mensaje = encodeURIComponent(
+        "🌟 FRASE MOTIVADORA 🌟\n\n" +
+        frase +
+        "\n\n¡Nunca dejes de luchar por tus sueños!"
+    );
+
+    window.open(
+        "https://wa.me/?text=" + mensaje,
+        "_blank"
+    );
+}
+
+</script>
+
+</body>
+</html>
